@@ -43,7 +43,7 @@ def post_detail(request, post_id):
         and (post.category is None or post.category.is_published)
     )
     if not is_visible and post.author != request.user:
-        raise Http404
+        raise Http404(f'Пост с id={post_id} не найден или недоступен')
     comments = post.comments.select_related('author')
     form = CommentForm()
     return render(request, 'blog/detail.html', {
