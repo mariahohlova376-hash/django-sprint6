@@ -46,12 +46,10 @@ def post_detail(request, post_id):
         raise Http404(f'Пост с id={post_id} не найден или недоступен')
     comments = post.comments.select_related('author')
     form = CommentForm()
-    can_comment = post.is_published
     return render(request, 'blog/detail.html', {
         'post': post,
         'comments': comments,
         'form': form,
-        'can_comment': can_comment,
     })
 
 
