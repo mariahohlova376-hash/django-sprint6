@@ -21,6 +21,19 @@
       </div>
     </main>
     {% include "includes/footer.html" %}
-  </body>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+<script>
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  document.cookie = "django_tz=" + tz + "; path=/; max-age=31536000; SameSite=Lax";
+  flatpickr("#id_pub_date", {
+    enableTime: true,
+    dateFormat: "Y-m-d H:i",
+    time_24hr: true,
+    locale: "ru",
+  });
+</script>
+</body>
 </html>
 {# Надо исправить: Шаблоны дают готовые мы их НЕ ПРОВЕРЯЕМ!!! #}

@@ -46,10 +46,12 @@ def post_detail(request, post_id):
         raise Http404(f'Пост с id={post_id} не найден или недоступен')
     comments = post.comments.select_related('author')
     form = CommentForm()
+    can_comment = post.is_published
     return render(request, 'blog/detail.html', {
         'post': post,
         'comments': comments,
         'form': form,
+        'can_comment': can_comment,
     })
 
 
@@ -126,6 +128,8 @@ def delete_post(request, post_id):
 @login_required
 def add_comment(request, post_id):
     post = get_object_or_404(Post, id=post_id)
+    if not post.is_published:
+        return redirect('blog:post_detail', post_id=post.id)
     form = CommentForm(request.POST or None)
     if form.is_valid():
         comment = form.save(commit=False)
